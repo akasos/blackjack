@@ -1,15 +1,15 @@
 import { Box } from "@mui/material"
 
 import styles from "./PokerChipStyles"
+import { ChipDenominations } from '../../types/chipDenominations.ts'
 
 interface Props {
   casino: string
-  onClick: (value: number) => void
-  value: 5 | 10 | 25 | 50 | 100 | 500 | 1000 | 5000 | 10000
+  onClick: (value: ChipDenominations) => void
+  value: ChipDenominations
 }
 function PokerChip({ casino, onClick, value }: Props) {
   const chipColor = "chip" + value
-
   return (
     <Box sx={[styles.chip, styles[chipColor as keyof typeof styles]]} onClick={() => onClick(value)}>
       {value}

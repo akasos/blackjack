@@ -1,13 +1,13 @@
 
 const PokerChipStyles = {
     chip: {
-        width: '100px',
-        height: '100px',
+        width: '4rem',
+        height: '4rem',
         borderRadius: '50%',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        fontSize: '2.5rem',
+        fontSize: '2rem',
         fontWeight: 'bold',
         cursor: 'pointer',
         boxShadow: '0px 0px 10px 0px rgba(0,0,0,0.75)',
@@ -18,15 +18,15 @@ const PokerChipStyles = {
         }
     },
     chip5: {
-        backgroundColor: '#ff0000',
+        backgroundColor: '#ce5050',
         color: '#fff'
     },
     chip10: {
-        backgroundColor: '#0000ff',
+        backgroundColor: '#5454de',
         color: '#fff'
     },
     chip25: {
-        backgroundColor: '#00ff00',
+        backgroundColor: '#87ea87',
         color: '#fff'
     },
     chip50: {
