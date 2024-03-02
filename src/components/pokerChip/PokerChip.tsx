@@ -1,6 +1,6 @@
-import { Box } from "@mui/material"
+import { Box, useTheme } from '@mui/material'
 
-import styles from "./PokerChipStyles"
+import pokerChipStyles from "./PokerChipStyles"
 import { ChipDenominations } from '../../types/chipDenominations.ts'
 
 interface Props {
@@ -9,7 +9,12 @@ interface Props {
   value: ChipDenominations
 }
 function PokerChip({ casino, onClick, value }: Props) {
+
+  const theme = useTheme()
+  const styles = pokerChipStyles(theme)
+
   const chipColor = "chip" + value
+
   return (
     <Box sx={[styles.chip, styles[chipColor as keyof typeof styles]]} onClick={() => onClick(value)}>
       {value}

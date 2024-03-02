@@ -11,19 +11,29 @@ interface Props {
 }
 
 function PlayerBet({ bet, level, onClick }: Props) {
-
   const pokerChips = bet.map((value: number, index) => {
-    return <PokerChip key={index} casino={level.casino} onClick={onClick} value={value as ChipDenominations} />
+    return (
+      <Box
+        sx={{
+          marginLeft: index === 0 ? "0px" : "-25`px",
+        }}
+        key={index}
+      >
+        <PokerChip key={index} casino={level.casino} onClick={onClick} value={value as ChipDenominations} />
+      </Box>
+    )
   })
 
   return (
-    <Box display="flex" alignItems="center" flexDirection="column">
-      <Box display="flex">
-      {pokerChips}
+    <Box>
+      <Box display="flex" flexWrap="wrap">
+        {pokerChips}
       </Box>
-      <Typography color="white" marginTop="32px" variant="h6" component="p">
-        {bet.reduce((a, b) => a + b, 0)}
-      </Typography>
+      {bet.length >= 1 && (
+        <Typography color="white" variant="h6" component="p" textAlign="center">
+          {bet.reduce((a, b) => a + b, 0)}
+        </Typography>
+      )}
     </Box>
   )
 }

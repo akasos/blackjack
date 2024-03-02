@@ -31,9 +31,9 @@ const PlayingCard = ({ suit, rank }: Props) => {
       case "spades":
         return <GiSpades fontSize={isMobile ? b : c} />
       case "diamonds":
-        return <GiDiamonds color="red" fontSize={isMobile ? b : c} />
+        return <GiDiamonds color="white" fontSize={isMobile ? b : c} />
       case "hearts":
-        return <GiHearts color="red" fontSize={isMobile ? b : c} />
+        return <GiHearts color="white" fontSize={isMobile ? b : c} />
       case "clubs":
         return <GiClubs fontSize={isMobile ? b : c} />
     }

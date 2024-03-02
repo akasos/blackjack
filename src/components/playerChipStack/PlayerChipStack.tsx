@@ -11,13 +11,16 @@ interface Props {
 
 const PlayerChipStack = ({ level, onClick }: Props) => {
   const pokerChips = level.chipDenomination.map((value: number) => {
-    return <PokerChip key={value} casino={level.casino} onClick={onClick} value={value as ChipDenominations} />
+    return (
+      <Box sx={{
+        ml: {xs: 1.5, sm: 3},
+      }}>
+        <PokerChip key={value} casino={level.casino} onClick={onClick} value={value as ChipDenominations} />
+      </Box>
+    )
   })
   return (
-    <Box
-      display="flex"
-      justifyContent="center"
-    >
+    <Box display="flex" flexWrap="wrap">
       {pokerChips}
     </Box>
   )

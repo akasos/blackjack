@@ -1,15 +1,20 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState } from 'react'
 
-import { Stack } from "@mui/material"
+import { Box, useMediaQuery, useTheme } from '@mui/material'
 
-import DeckOfCards, { Card } from "../../data/deckOfCards.ts"
-import data from "../../data/levels.ts"
-import { ChipDenominations } from "../../types/chipDenominations.ts"
-import DealerHand from "../dealerHand/DealerHand.tsx"
-import PlayerActions from "../playerActions/PlayerActions.tsx"
-import PlayerBet from "../playerBet/PlayerBet.tsx"
-import PlayerChipStack from "../playerChipStack/PlayerChipStack.tsx"
-import PlayerHand from "../playerHand/PlayerHand.tsx"
+import DeckOfCards, { Card } from '../../data/deckOfCards.ts'
+import data from '../../data/levels.ts'
+import { ChipDenominations } from '../../types/chipDenominations.ts'
+import DealerHand from '../dealerHand/DealerHand.tsx'
+import PlayerActions from '../playerActions/PlayerActions.tsx'
+import PlayerBet from '../playerBet/PlayerBet.tsx'
+import PlayerChipStack from '../playerChipStack/PlayerChipStack.tsx'
+import PlayerHand from '../playerHand/PlayerHand.tsx'
+
+// interface FetchPlayerResponse {
+//     results:
+//
+// }
 
 function removeFirstMatchingValue(arr, targetValue) {
   let found = false
@@ -31,6 +36,9 @@ interface Player {
 }
 
 const BlackJackTable = () => {
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"))
+
   const [player1, setPlayer1] = useState<Player>({ level: 1, name: "Player 1", totalMoney: 1000 })
   const [isGameInProgress, setIsGameInProgress] = useState<boolean>(false)
   const [playerBet, setPlayerBet] = useState<number[]>([])
@@ -88,32 +96,77 @@ const BlackJackTable = () => {
 
   return (
     <>
-      <DealerHand cards={dealerHand} />
-      <PlayerHand cards={playerHand} />
-      <PlayerBet bet={playerBet} level={level} onClick={handleDecreaseBet} />
-      <PlayerActions
-        isGameInProgress={isGameInProgress}
-        isMinimumBetPlaced={playerBet.length > 0}
-        onClearBet={handleClearBet}
-        onDealCards={handleDealCards}
-        onDoubleDown={handleDealCards}
-        onHit={handleHit}
-        onSplit={handleSplit}
-        onStand={handleStand}
-        playerHand={playerHand}
-      />
-      <Stack
-        sx={(theme) => ({
-          justifyContent: "center",
-          height: "100%",
-          borderTop: 3,
-          borderBottom: 3,
-          borderColor: theme.palette.mode === "dark" ? "table.500" : "table.200",
-          bgcolor: theme.palette.mode === "dark" ? "table.main" : "table.light",
-        })}
+      <Box
+        sx={{
+          height: 220,
+        }}
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+      >
+        <DealerHand cards={dealerHand} />
+      </Box>
+      <Box
+        sx={{
+          height: 220,
+        }}
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+      >
+        <PlayerHand cards={playerHand} />
+      </Box>
+      <Box
+        sx={{
+          height: { xs: 125, sm: 150 },
+        }}
+        display="flex"
+        alignItems="flex-end"
+        justifyContent="center"
+      >
+        <PlayerBet bet={playerBet} level={level} onClick={handleIncreaseBet} />
+      </Box>
+      <Box
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        sx={{
+          height: { xs: 125 },
+        }}
+      >
+        <PlayerActions
+          isGameInProgress={isGameInProgress}
+          isMinimumBetPlaced={playerBet.length > 0}
+          onClearBet={handleClearBet}
+          onDealCards={handleDealCards}
+          onDoubleDown={handleDealCards}
+          onHit={handleHit}
+          onSplit={handleSplit}
+          onStand={handleStand}
+          playerHand={playerHand}
+        />
+      </Box>
+      {/*<Stack*/}
+      {/*    sx={(theme) => ({*/}
+      {/*      justifyContent: "center",*/}
+      {/*      height: "100%",*/}
+      {/*      borderTop: 3,*/}
+      {/*      borderBottom: 3,*/}
+      {/*      borderColor: theme.palette.mode === "dark" ? "table.500" : "table.200",*/}
+      {/*      bgcolor: theme.palette.mode === "dark" ? "table.main" : "table.light",*/}
+      {/*    })}*/}
+      {/*>*/}
+      <Box
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        sx={{
+          height: { xs: 100, sm: 80 },
+        }}
       >
         <PlayerChipStack level={level} onClick={handleIncreaseBet} />
-      </Stack>
+      </Box>
+      {/*</Stack>*/}
     </>
   )
 }

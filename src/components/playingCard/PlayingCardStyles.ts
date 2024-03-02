@@ -106,46 +106,44 @@ const sharedStyles = {
 }
 
 const PlayingCardStyles = (theme: Theme, suit: Suit) => ({
-    playingCard: {
-        display: "flex",
-        height: '13rem',
-        width: "9rem",
-        [theme.breakpoints.down('sm')]: {
-            height: '9rem',
-            width: "6rem",
-        }
+  playingCard: {
+    display: "flex",
+    height: "11rem",
+    width: "8rem",
+    [theme.breakpoints.down("sm")]: {
+      height: "9rem",
+      width: "6rem",
     },
-    card: {
-        border: "2px solid #b2aeae",
-        borderRadius: "5px",
-        margin: "5px",
-        ...sharedStyles,
-    },
-    top: {
-        alignItems: "flex-start",
-        ...sharedStyles,
-    },
-    middle: {
-        alignItems: "center",
-        display: "flex",
-        justifyContent: "center",
-        flex: 1,
-    },
-    bottom: {
-        alignItems: "flex-end",
-        ...sharedStyles,
-    },
-    valueContainer: {
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-    },
-    value: {
-        color: suit === "hearts" || suit === "diamonds" ? "red" : theme.palette.mode === "dark" ? "white" : "black",
-        [theme.breakpoints.down('sm')]: {
-            fontSize: "16px"
-        }
-    }
+  },
+  card: {
+    border: "2px solid #b2aeae",
+    borderRadius: "5px",
+    margin: "5px",
+    ...sharedStyles,
+  },
+  top: {
+    alignItems: "flex-start",
+    ...sharedStyles,
+  },
+  middle: {
+    alignItems: "center",
+    display: "flex",
+    justifyContent: "center",
+    flex: 1,
+  },
+  bottom: {
+    alignItems: "flex-end",
+    ...sharedStyles,
+  },
+  valueContainer: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+  },
+  value: {
+    color: suit === "hearts" || suit === "diamonds" ? "white" : theme.palette.mode === "dark" ? "white" : "black",
+    fontSize: "16px",
+  },
 })
 
 export default PlayingCardStyles

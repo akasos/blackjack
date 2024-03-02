@@ -1,8 +1,11 @@
+import { Theme } from '@mui/material'
 
-const PokerChipStyles = {
+const PokerChipStyles = (theme: Theme) => ({
     chip: {
-        width: '4rem',
-        height: '4rem',
+        borderColor: 'text.primary',
+        width: '3.5rem',
+        height: '3.5rem',
+        border: '2px solid',
         borderRadius: '50%',
         display: 'flex',
         justifyContent: 'center',
@@ -10,33 +13,38 @@ const PokerChipStyles = {
         fontSize: '2rem',
         fontWeight: 'bold',
         cursor: 'pointer',
-        boxShadow: '0px 0px 10px 0px rgba(0,0,0,0.75)',
+        boxShadow: '0px 0px 5px 0px rgba(0,0,0,0.75)',
         transition: 'all 0.3s ease-in-out',
         '&:hover': {
             transform: 'scale(1.1)',
-            boxShadow: '0px 0px 10px 0px rgba(0,0,0,0.75)',
+            boxShadow: '0px 0px 5px 0px rgba(0,0,0,0.75)',
+        },
+        [theme.breakpoints.down('sm')]: {
+            width: '3rem',
+            height: '3rem',
+            fontSize: '1.5rem'
         }
     },
     chip5: {
-        backgroundColor: '#ce5050',
+        backgroundColor: theme.palette.chip5.main,
         color: '#fff'
     },
     chip10: {
-        backgroundColor: '#5454de',
+        backgroundColor: theme.palette.chip10.main,
         color: '#fff'
     },
     chip25: {
-        backgroundColor: '#87ea87',
+        backgroundColor: theme.palette.chip25.main,
         color: '#fff'
     },
     chip50: {
-        backgroundColor: '#ffff00',
-        color: '#000'
+        backgroundColor: theme.palette.chip50.main,
+        color: '#fff'
     },
     chip100: {
-        backgroundColor: '#ff00ff',
+        backgroundColor: theme.palette.chip100.main,
         color: '#fff'
     }
-}
+})
 
 export default PokerChipStyles

@@ -4,7 +4,7 @@ import ClearIcon from "@mui/icons-material/Clear"
 import Filter2Icon from "@mui/icons-material/Filter2"
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight"
 import SwipeDownIcon from "@mui/icons-material/SwipeDown"
-import { Box, Button, Typography } from "@mui/material"
+import { Box, Button, Grid, Typography, useMediaQuery, useTheme } from "@mui/material"
 
 import { Card } from "../../data/deckOfCards.ts"
 
@@ -75,6 +75,10 @@ function PlayerActions({
   onStand,
   playerHand,
 }: Props) {
+  const theme = useTheme()
+  const isTablet = useMediaQuery(theme.breakpoints.down("sm"))
+  const buttonSize = isTablet ? "small" : "large"
+
   if (isGameInProgress) {
     if (hasBlackjack(playerHand)) {
       return (
@@ -90,57 +94,81 @@ function PlayerActions({
       )
     } else {
       return (
-        <Box display="flex" justifyContent="center" flexWrap="wrap">
-          <Button
-            color="error"
-            disabled={hasTwentyOne(playerHand)}
-            endIcon={<BackHandIcon />}
-            onClick={onStand}
-            size="large"
-            variant="contained"
-          >
-            STAND
-          </Button>
-          {hasPair(playerHand) && (
-            <Button color="warning" endIcon={<CallSplitIcon />} onClick={onStand} size="large" variant="contained">
-              SPLIT
+        <Grid container spacing={2} justifyContent="center">
+          <Grid textAlign="end"  item xs={6}>
+            <Button
+              color="error"
+              disabled={hasTwentyOne(playerHand)}
+              endIcon={<BackHandIcon />}
+              onClick={onStand}
+              size={buttonSize}
+              variant="contained"
+            >
+              STAND
             </Button>
-          )}
-          {canDoubleDown(playerHand) && (
-            <Button color="info" endIcon={<Filter2Icon />} onClick={onDoubleDown} size="large" variant="contained">
-              DOUBLE
+          </Grid>
+          <Grid item xs={6}>
+            <Button
+              color="success"
+              disabled={hasTwentyOne(playerHand)}
+              endIcon={<SwipeDownIcon />}
+              onClick={onHit}
+              size={buttonSize}
+              variant="contained"
+            >
+              HIT
             </Button>
-          )}
-          <Button
-            color="success"
-            disabled={hasTwentyOne(playerHand)}
-            endIcon={<SwipeDownIcon />}
-            onClick={onHit}
-            size="large"
-            variant="contained"
-          >
-            HIT
-          </Button>
-        </Box>
+          </Grid>
+          <Grid textAlign="end" item xs={6}>
+            {canDoubleDown(playerHand) && (
+              <Button
+                color="info"
+                endIcon={<Filter2Icon />}
+                onClick={onDoubleDown}
+                size={buttonSize}
+                variant="contained"
+              >
+                DOUBLE
+              </Button>
+            )}
+          </Grid>
+          <Grid item xs={6}>
+            {hasPair(playerHand) && (
+              <Button
+                color="warning"
+                endIcon={<CallSplitIcon />}
+                onClick={onStand}
+                size={buttonSize}
+                variant="contained"
+              >
+                SPLIT
+              </Button>
+            )}
+          </Grid>
+        </Grid>
       )
     }
   } else {
     return (
-      <Box display="flex" justifyContent="center">
-        <Button color="error" endIcon={<ClearIcon />} onClick={onClearBet} size="large" variant="contained">
-          CLEAR
-        </Button>
-        <Button
-          color="success"
-          endIcon={<KeyboardArrowRightIcon />}
-          disabled={!isMinimumBetPlaced}
-          onClick={onDealCards}
-          size="large"
-          variant="contained"
-        >
-          DEAL
-        </Button>
-      </Box>
+      <Grid container spacing={2}>
+        <Grid textAlign="end" item xs={6}>
+          <Button color="error" endIcon={<ClearIcon />} onClick={onClearBet} size={buttonSize} variant="contained">
+            CLEAR
+          </Button>
+        </Grid>
+        <Grid item xs={6}>
+          <Button
+            color="success"
+            endIcon={<KeyboardArrowRightIcon />}
+            disabled={!isMinimumBetPlaced}
+            onClick={onDealCards}
+            variant="contained"
+            size={buttonSize}
+          >
+            DEAL
+          </Button>
+        </Grid>
+      </Grid>
     )
   }
 }
